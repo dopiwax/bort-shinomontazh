@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="БОРТ — демо-сайт шиномонтажа. Расчёт стоимости комплекта и выбор времени визита.">
+  <title>БОРТ — шиномонтаж по записи</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 32 32"><path d="M6 23 13 9m0 14 7-14m0 14 7-14" stroke-width="3.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="m8 4.2 2.7 5.5M20 10l-5.4 1.5m1 8.2-2.5-5.1m-9 1 5.6-2.2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <a class="skip" href="#prices">К калькулятору</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a href="#top" class="brand" aria-label="Борт, в начало">
+        <span class="brand-icon"><svg aria-hidden="true"><use href="#i-mark"/></svg></span>
+        <span class="brand-name">БОРТ<small>Шиномонтаж</small></span>
+      </a>
+      <nav id="nav" class="nav" aria-label="Основная навигация">
+        <a href="#prices">Цены</a><a href="#services">Услуги</a><a href="#faq">Вопросы</a>
+      </nav>
+      <div class="header-actions">
+        <button class="button primary header-book" type="button" data-book>Записаться</button>
+        <button class="icon-button menu-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Шиномонтаж<br>по записи.</h1>
+        <p>Меняем шины, балансируем колёса и ремонтируем проколы. Рассчитайте цену и выберите время визита.</p>
+        <div class="hero-actions"><a href="#prices" class="button primary">Рассчитать цену</a><button class="button on-dark" type="button" data-book>Записаться</button></div>
+      </div>
+      <figure class="hero-photo"><img src="./assets/hero.webp" width="1536" height="1024" alt="Мастер работает с колесом автомобиля в шиномонтаже" fetchpriority="high"></figure>
+    </section>
+
+    <div class="proof shell" aria-label="Условия обслуживания">
+      <div><svg aria-hidden="true"><use href="#i-wheel"/></svg><span>Цена за 4 колеса</span></div>
+      <div><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Комплекс около часа</span></div>
+      <div><svg aria-hidden="true"><use href="#i-calendar"/></svg><span>Запись на удобное время</span></div>
+    </div>
+
+    <section class="section shell prices" id="prices" aria-labelledby="price-title">
+      <div class="section-title"><h2 id="price-title">Сколько стоит<br>переобуться?</h2><p>Укажите тип автомобиля и диаметр дисков. Покажем цену полного комплекса на 4 колеса.</p></div>
+      <div class="calculator">
+        <div class="controls">
+          <fieldset>
+            <legend>Тип автомобиля</legend>
+            <div class="segments vehicles">
+              <label><input type="radio" name="vehicle" value="car" checked><span>Легковой</span></label>
+              <label><input type="radio" name="vehicle" value="crossover"><span>Кроссовер</span></label>
+              <label><input type="radio" name="vehicle" value="suv"><span>Внедорожник</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Диаметр диска</legend>
+            <div class="segments rims">
+              <label><input type="radio" name="rim" value="14"><span>R14</span></label>
+              <label><input type="radio" name="rim" value="15"><span>R15</span></label>
+              <label><input type="radio" name="rim" value="16" checked><span>R16</span></label>
+              <label><input type="radio" name="rim" value="17"><span>R17</span></label>
+              <label><input type="radio" name="rim" value="18"><span>R18</span></label>
+              <label><input type="radio" name="rim" value="19"><span>R19</span></label>
+              <label><input type="radio" name="rim" value="20"><span>R20</span></label>
+              <label><input type="radio" name="rim" value="21"><span>R21</span></label>
+            </div>
+          </fieldset>
+          <p class="price-hint">Размер указан на боковине шины. В маркировке <strong>205/55 R16</strong> выберите R16.</p>
+        </div>
+        <div class="estimate">
+          <div role="status" aria-live="polite"><p class="estimate-label" id="estimate-selection">Легковой · R16</p><p class="amount" id="price-total">3&#8239;200 ₽</p></div>
+          <ul class="included" aria-label="Что входит в цену">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Снятие и установка колёс</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Демонтаж и монтаж шин</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Балансировка</li>
+          </ul>
+          <button class="button primary" type="button" data-book>Выбрать время</button>
+        </div>
+      </div>
+      <p class="fine-print">Цены в макете условные. Дополнительный ремонт в стоимость комплекса не входит.</p>
+    </section>
+
+    <section class="section shell services" id="services" aria-labelledby="services-title">
+      <div class="section-title"><h2 id="services-title">Услуги</h2><p>От сезонной замены до ремонта одного колеса.</p></div>
+      <div class="service-grid">
+        <article class="service"><img src="./assets/change.webp" width="760" height="500" alt="Шина на монтажном станке" loading="lazy"><h3>Сезонный шиномонтаж</h3><p>Переобуем комплект шин и отбалансируем колёса.</p><a href="#prices" class="text-link">Рассчитать комплекс</a></article>
+        <article class="service"><img src="./assets/balance.webp" width="760" height="500" alt="Колесо на балансировочном стенде" loading="lazy"><h3>Балансировка</h3><p>Проверим баланс одного колеса или комплекта.</p><button class="text-link" type="button" data-book="balance">Выбрать время</button></article>
+        <article class="service"><img src="./assets/repair.webp" width="760" height="500" alt="Мастер осматривает протектор снятой шины" loading="lazy"><h3>Ремонт прокола</h3><p>Осмотрим шину и скажем, можно ли её восстановить.</p><button class="text-link" type="button" data-book="repair">Выбрать время</button></article>
+      </div>
+    </section>
+
+    <section class="section shell faq" id="faq" aria-labelledby="faq-title">
+      <div><h2 id="faq-title">Частые<br>вопросы</h2><p>Что знать перед визитом.</p></div>
+      <div class="questions">
+        <details><summary>Сколько времени занимает шиномонтаж?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>На сезонную замену комплекта закладывайте около часа. Если потребуется дополнительный ремонт, мастер уточнит срок после осмотра.</p></details>
+        <details><summary>Балансировка входит в цену?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Да. Калькулятор показывает стоимость снятия и установки колёс, замены шин на дисках и балансировки всех четырёх колёс.</p></details>
+        <details><summary>Можно приехать с одним колесом?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Да. Для отдельного колеса выберите «Балансировка» или «Ремонт прокола». Состав работ и цену мастер согласует после осмотра.</p></details>
+      </div>
+    </section>
+
+    <section class="shell closing" aria-labelledby="closing-title">
+      <img src="./assets/shop.webp" width="760" height="500" alt="Бокс шиномонтажа со стеллажами для колёс" loading="lazy">
+      <div><h2 id="closing-title">Пора менять шины?</h2><p>Выберите день и время. Запись в этом макете демонстрационная.</p><button class="button primary" type="button" data-book>Выбрать время</button></div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <a href="#top" class="brand" aria-label="Борт, в начало"><span class="brand-icon"><svg aria-hidden="true"><use href="#i-mark"/></svg></span><span class="brand-name">БОРТ<small>Шиномонтаж</small></span></a>
+    <p>БОРТ — демонстрационный сайт мастерской</p>
+  </footer>
+
+  <dialog class="dialog" id="booking" aria-labelledby="booking-title">
+    <div class="dialog-head"><h2 id="booking-title">Запись на шиномонтаж</h2><button class="icon-button close-dialog" type="button" aria-label="Закрыть запись" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <form id="booking-form">
+      <div class="booking-summary"><strong id="booking-service"></strong><p id="booking-details"></p></div>
+      <fieldset><legend>День</legend><div id="booking-days" class="segments booking-options"></div></fieldset>
+      <fieldset><legend>Время</legend><div id="booking-times" class="segments booking-options"></div></fieldset>
+      <p class="demo-notice">Демо-запись. Заявка не отправляется.</p>
+      <button type="submit" class="button primary">Подтвердить демо-запись</button>
+    </form>
+    <div class="confirmation" id="booking-success" hidden>
+      <svg aria-hidden="true"><use href="#i-check"/></svg><h3 id="confirmation-title" tabindex="-1">Время выбрано</h3>
+      <p id="confirmation-info"></p><p class="demo-notice">Это пример подтверждения в демонстрационном режиме.</p>
+      <button class="button primary finish" type="button">Готово</button>
+    </div>
+  </dialog>
+</body>
+</html>
